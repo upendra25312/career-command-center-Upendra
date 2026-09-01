@@ -6,16 +6,23 @@
 
 `/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. Shipped country-agnostic CLIs include `linkedin-search` and `freehire-search`; the four Danish demos (Jobindex, Jobbank, Jobdanmark, Jobnet) ship **disabled** and are not relevant to an India-based search - leave them disabled.
 
-No Indian job-board CLI ships with the framework. To add one (e.g. Naukri, Hirist, Instahyre), run `/add-portal` inside Claude Code - it scaffolds the same CLI structure for any public portal. Until then, Naukri and other Indian boards are covered by the `site:` WebSearch fallback below.
+No Indian job-board CLI ships with the framework, and `/add-portal` could not build one (investigated 2026-09-01):
+
+- **Naukri** and **Foundit/Monster India** — `robots.txt` explicitly disallows Claude's crawlers (`Claude-User`, `claudebot`). Not scraped directly; covered only via Google's index (`site:naukri.com` below).
+- **Hirist** and **TimesJobs** — rebuilt as SPAs backed by anti-bot APIs (captcha detection, signed `x-*` headers, credentialed requests). Defeat the zero-dependency `bun + fetch` portal-skill pattern.
+- **Instahyre** — has an open JSON API (`/api/v1/job_search`) but, unauthenticated, it supports only job-function browsing + pagination: no free-text keyword search and no job descriptions. Fails the portal-skill contract's `--query` requirement.
+
+So for India the working direct-search path is the **`linkedin-search` CLI**; everything else runs through the `site:` WebSearch fallback below.
 
 **Language scope:** All target roles are English-language. Write queries in English only (Hindi is native but not used in postings for cloud-architect roles).
 
 ## Search Sites
 
 Primary:
-- **naukri.com** - India's largest general job board
-- **linkedin.com/jobs** - LinkedIn job listings (filter: India / Remote / Delhi NCR); also covered by the `linkedin-search` CLI
-- **hirist.tech** / **instahyre.com** - India tech-focused boards (optional)
+- **linkedin.com/jobs** - LinkedIn job listings (filter: India / Remote / Delhi NCR); direct-search via the `linkedin-search` CLI
+- **naukri.com** - India's largest general job board (Google-index only; see note above)
+- **hirist.tech** - India's largest tech-only board; best fit for senior cloud/Azure roles (Google-index only)
+- **instahyre.com** - curated senior-tech roles (Google-index only)
 - **indeed.co.in** - broad coverage, good for remote filters
 
 Secondary (company career pages via Google):
@@ -35,6 +42,7 @@ Strongest and most desired direction: a named presales/solutioning seat with del
 site:naukri.com "Azure Solution Architect" presales India
 site:naukri.com "Cloud Solution Architect" (presales OR pre-sales) India
 site:naukri.com "Solutions Architect" Azure (TCO OR "business case") India
+site:hirist.tech "Azure Solution Architect" (presales OR "solution architect")
 site:linkedin.com/jobs "Azure Presales Architect" India
 site:linkedin.com/jobs "Cloud Solution Architect" (Microsoft OR partner) India remote
 site:linkedin.com/jobs "Solution Architect" Azure migration presales India
@@ -48,6 +56,7 @@ Core delivery strength: Azure landing zones, migration programs, security archit
 site:naukri.com "Azure Architect" ("landing zone" OR CAF OR ALZ) India
 site:naukri.com "Cloud Architect" Azure migration India
 site:naukri.com "Platform Architect" Azure (Terraform OR IaC) India
+site:hirist.tech "Azure Architect" (CAF OR "landing zone" OR migration)
 site:linkedin.com/jobs "Azure Landing Zone" architect India
 site:linkedin.com/jobs "Cloud Migration Architect" Azure India remote
 site:linkedin.com/jobs ("Cloud Security Architect" OR "Cybersecurity Architect") Azure India
