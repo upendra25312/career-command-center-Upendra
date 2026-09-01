@@ -1,0 +1,233 @@
+%% Example CV - Upendra Kumar
+%% Comprehensive overview of all competencies, experience, and achievements.
+%% Use as a master reference when tailoring role-specific CVs.
+%%
+%% Populated by /setup 2026-09-01 from documents/cv/ and documents/linkedin/.
+%% Compile with: lualatex main_example.tex
+%% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% Force the name and section headings to render in moderncv blue (color1).
+% Default banking leaves them black: moderncvstylebanking.sty's \colorlet
+% copies (not aliases) the pre-scheme accent colour, so the name colours are
+% frozen before \moderncvcolor runs. Re-let them after. \namefont is the hook
+% every name-style macro routes through, so this also works on moderncv 2.3.1
+% (Debian/Ubuntu apt), which has no \firstnamestyle/\lastnamestyle at all.
+\renewcommand*{\namefont}{\fontsize{34}{36}\bfseries\upshape}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{namecolor}{color1}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+
+\usepackage[utf8]{inputenc}
+% moderncv loads hyperref itself in an \AtEndPreamble hook, so \hypersetup
+% must go in an \AtEndPreamble of our own: on moderncv < 2.4 a top-level
+% \usepackage{hyperref} clashes with the class's own
+% \RequirePackage[unicode]{hyperref}. From 2.4.0 the class passes its options
+% through \PassOptionsToPackage instead, which is what removes that clash.
+\AtEndPreamble{\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={Upendra Kumar - CV},
+    % Keep pdfpagemode=UseNone: this block runs after moderncv's own
+    % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
+    % value here would win and open every CV in fullscreen presentation mode.
+    pdfpagemode=UseNone,
+}}
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
+\usepackage{needspace}
+
+% personal data
+\name{Upendra}{Kumar}
+\address{Noida, Uttar Pradesh, India}{}{}
+\phone[mobile]{+91 9873260739}
+\email{upendra25312@gmail.com}
+\extrainfo{\href{https://www.linkedin.com/in/upendra-kumar-azure-ai}{LinkedIn}, \href{https://portfolio.upendrakumar.com/}{Portfolio}, \href{https://github.com/upendra25312}{GitHub}}
+
+\begin{document}
+
+\makecvtitle
+
+% ============================================================
+%     PROFILE STATEMENT
+% ============================================================
+
+\vspace{6pt}
+\small{Azure delivery architect with 20 years designing and delivering enterprise cloud transformation, with direct experience partnering with presales teams on technical solutions, estimates, and business cases while retaining accountability for delivery. Translates Azure architecture decisions, landing zones, migration, and security into client-ready business cases and executive recommendations, backed by a track record of turning discovery and assessment engagements into funded, signed delivery scope. Combines hands-on Azure delivery credentials (Solutions Architect Expert, Cybersecurity Architect Expert, TOGAF 10) with the opportunity-to-delivery continuity a presales architect seat requires.}
+
+% ============================================================
+%     CORE COMPETENCIES
+% ============================================================
+
+\section{Core Competencies}
+\vspace{1pt}
+\begin{itemize}
+
+\item \textbf{Presales Partnership \& Solutioning}: partners with presales on technical solutions, estimates, and business cases; supports proposals, technical workshops, and solution defense from opportunity qualification through delivery.
+
+\item \textbf{TCO \& Business Case Development}: discovery-to-business-case ownership; cost, benefit, and risk analysis that converts technical assessments into funded delivery phases.
+
+\item \textbf{Executive \& Stakeholder Engagement}: business case presentation to senior stakeholders; translating architecture trade-offs into cost, risk, scope, and timeline recommendations.
+
+\item \textbf{Azure Landing Zones (CAF/ALZ)}: management groups, policy/RBAC, hub-spoke networking, private connectivity, DNS, WAF/firewall/NVA patterns, Terraform-based automation.
+
+\item \textbf{Cloud Migration Strategy}: readiness assessment, dependency mapping, right-sizing, wave planning, cutover governance, Azure Migrate and Azure Site Recovery.
+
+\item \textbf{Security \& Identity}: Zero Trust, IAM, privileged access, CNAPP, baseline hardening, logging and monitoring, threat modeling.
+
+\item \textbf{Delivery Leadership}: mentoring 15+ architects and engineers; standardizing delivery patterns adopted across teams.
+
+\end{itemize}
+
+% ============================================================
+%     PROFESSIONAL EXPERIENCE
+% ============================================================
+
+\section{Professional Experience}
+\vspace{3pt}
+\begin{itemize}
+
+\needspace{5\baselineskip}
+\item{\cventry{2022-Present}{Professional Services Delivery Architect}{Rackspace Technology}{India (Remote)}{}{\vspace{1pt}
+\begin{itemize}
+    \item Partnered with presales teams to shape technical solutions, estimates, delivery approaches, and business cases for enterprise Azure transformation opportunities, translating architecture choices into cost, risk, scope, and timeline recommendations for senior stakeholders, while retaining accountability for subsequent delivery
+    \item Owned assessment-to-business-case engagements, including a 475-server, 126-application financial services estate, producing readiness, TCO, risk, and migration analysis that led directly to a funded landing zone and migration program
+    \item Led end-to-end Azure landing zone and migration engagements across networking, identity, security, and governance using CAF/ALZ, spanning multi-subscription, multi-region estates of 50-4,000 workloads, including a 118-server migration for a financial services regulator
+    \item Authored HLD/LLD design patterns for private connectivity, WAF/App Gateway, APIM, AKS, Key Vault, and baseline logging/monitoring, converted into reusable Terraform modules by delivery engineering teams
+    \item Mentored 15+ architects and engineers, standardizing solution and delivery patterns across engagements
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{Jun 2022 - Oct 2022}{Senior Infrastructure Architect / Senior Manager}{Cognizant}{Noida, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item Contributed to infrastructure and cloud architecture workstreams: discovery, solution validation, HLD/LLD inputs
+    \item Supported transition planning and operational readiness for delivery handover
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2020-2022}{Professional Services Delivery Architect}{Rackspace Technology}{Gurugram, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item Delivered Azure foundation and migration architecture artifacts for regulated and enterprise clients
+    \item Defined repeatable secure baseline patterns across governance (management groups, RBAC, policy) and networking (hub-spoke, private access, DNS)
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2019-2020}{Cloud Architect, Tech Lead}{Accenture}{Gurugram, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item Azure SME and tech lead for BFSI clients, guiding discovery through target architecture, build, and go-live; led a delivery team of 15 engineers with formal performance and appraisal ownership
+    \item Designed Azure landing-zone foundations across identity, networking, security, and governance
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2014-2019}{Cloud Consultant}{HCL Technologies}{Noida, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item Delivered modernization and migration planning for enterprise workloads with low-risk cutover approaches
+    \item People manager for a team of 15 direct reports; mentored early-career engineers
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2009-2014}{System Engineer}{Atos IT Solutions / Siemens IT Solutions}{Kolkata, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item Infrastructure engineering and operational support for enterprise (European customer) systems using standard incident, problem, and change-management practices
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2006-2009}{Early Career: Site Engineer, Sales \& Support Engineer, Project Engineer}{Commtel Networks / Fastech / Arya Omnitalk}{India}{}{\vspace{1pt}
+\begin{itemize}
+    \item Telecom field engineering and technical presales: SDH/PDH installation, telecom test-instrument presales/support, and automatic vehicle-classification systems
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     EDUCATION
+% ============================================================
+
+\section{Education}
+\vspace{1pt}
+\begin{itemize}
+
+\item{\cventry{2023-2024}{PGDM, Operations Management}{Institute of Management Technology, Ghaziabad}{India}{}{}}
+
+\vspace{3pt}
+
+\item{\cventry{2002-2006}{B.E., Electronics and Communication Engineering}{Rajiv Gandhi Prodyogiki Vishwavidyalaya}{India}{}{}}
+
+\end{itemize}
+
+% ============================================================
+%     CERTIFICATIONS
+% ============================================================
+
+\section{Certifications}
+\vspace{1pt}
+\begin{itemize}
+\item Microsoft Certified: Azure Solutions Architect Expert, Cybersecurity Architect Expert, DevOps Engineer Expert
+\item Microsoft Certified Trainer (MCT); Microsoft Certified: AI Business Professional
+\item TOGAF 10 Practitioner (Enterprise Architecture)
+\item Google Cloud Certified: Professional Cloud Architect, Generative AI Leader
+\item Aviatrix Certified Multicloud Network Associate (ACMNA)
+\end{itemize}
+
+% ============================================================
+%     LANGUAGES
+% ============================================================
+
+\section{Languages}
+\vspace{1pt}
+\begin{itemize}
+\item {English (professional working proficiency), Hindi (native).}
+\end{itemize}
+
+% ============================================================
+%     PORTFOLIO PROJECTS
+% ============================================================
+
+\section{Portfolio Projects}
+\vspace{1pt}
+\begin{itemize}
+\item \textbf{AI Compliance \& Governance framework}: governance framework for enterprise AI platforms on Azure AI Foundry.
+\item \textbf{Enterprise Landing Zones}: production-ready Azure foundation, 40\% deployment-time reduction.
+\end{itemize}
+
+% ============================================================
+%     HONORS AND AWARDS
+% ============================================================
+
+\section{Honors and Awards}
+\vspace{1pt}
+\begin{itemize}
+\item \textbf{Rackspace Fanatical Learner} -- 199+ hours upskilling (2025).
+\item \textbf{Champagne Spot Award} -- Atos, for proactive behaviour.
+\item \textbf{Merit Reward and Outstanding Performance Award} -- Siemens IT Solutions.
+\end{itemize}
+
+% ============================================================
+%     REFERENCES
+% ============================================================
+
+\section{References}
+\vspace{1pt}
+\begin{itemize}
+\item{Available upon request.}
+\end{itemize}
+
+\end{document}
